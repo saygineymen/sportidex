@@ -1,0 +1,1 @@
+import{j as s}from"./index-MZkK3cTV_v5.js";const a=({name:a,className:n=""})=>{const e=a.match(/^(.*)\s+(Ligi)$/i);if(e){const a=e[1],r=e[2];return s.jsxs("span",{className:n,children:[s.jsx("span",{translate:"no",children:a})," ",r]})}return s.jsx("span",{translate:"no",className:n,children:a})};export{a as T};

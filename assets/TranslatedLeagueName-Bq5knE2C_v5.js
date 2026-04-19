@@ -1,0 +1,1 @@
+import{j as n}from"./index-PGTlwCPm_v5.js";const o=({name:t,className:a=""})=>{const s=t.match(/^(.*)\s+(Ligi)$/i);if(s){const r=s[1],e=s[2];return n.jsxs("span",{className:a,children:[n.jsx("span",{translate:"no",children:r})," ",e]})}return n.jsx("span",{translate:"no",className:a,children:t})};export{o as T};

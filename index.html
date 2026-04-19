@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<script>
+    // React DOM Crash Prevention Patch
+    if (typeof Node === "function" && Node.prototype) {
+      var originalRemoveChild = Node.prototype.removeChild;
+      Node.prototype.removeChild = function(child) {
+        if (child.parentNode !== this) {
+          console.warn("React DOM Patch: Prevented removeChild crash.", child, this);
+          return child;
+        }
+        return originalRemoveChild.apply(this, arguments);
+      };
+      
+      var originalInsertBefore = Node.prototype.insertBefore;
+      Node.prototype.insertBefore = function(newNode, referenceNode) {
+        if (referenceNode && referenceNode.parentNode !== this) {
+          console.warn("React DOM Patch: Prevented insertBefore crash.", referenceNode, this);
+          return newNode;
+        }
+        return originalInsertBefore.apply(this, arguments);
+      };
+    }
+</script>
+
+  <meta charset="UTF-8" />
+  <script>
+    (function() {
+      // 1. Global Error Logger (V1.17.3 DEBUG)
+      window.addEventListener('error', function(e) {
+        console.error('SportideX Global JS Error:', e.message, 'at', e.filename, ':', e.lineno);
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        console.error('SportideX Global Rejection:', event.reason);
+      });
+
+      // 1. Version Reset logic (V1.18.7 FORCE RELOAD)
+      var currentVersion = '1.18.7'; 
+      if (localStorage.getItem('sportidex_super_reset_v2') !== currentVersion) {
+        console.log('SportideX: Initializing Super Reset V1.18.7 (Final Fix)...');
+        localStorage.clear();
+        sessionStorage.clear();
+        if (window.indexedDB && window.indexedDB.databases) {
+            window.indexedDB.databases().then(function(dbs) { dbs.forEach(function(db) { window.indexedDB.deleteDatabase(db.name); }); });
+        }
+        document.cookie.split(";").forEach(function(c) { document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); });
+        if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(function(rs) { for(var r of rs) r.unregister(); }); }
+        localStorage.setItem('sportidex_super_reset_v2', currentVersion);
+        setTimeout(function() { window.location.reload(true); }, 300);
+      }
+
+      // 2. F12 (Developer Tools) Bypass Logic for Specific IP
+      var targetIP = '31.223.101.216';
+      fetch('https://api.ipify.org?format=json')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.ip === targetIP || localStorage.getItem('sportidex_unblock') === 'true') {
+                console.log('SportideX: IP Based Developer Tools Unlocked (' + data.ip + ')');
+                window.oncontextmenu = null;
+                document.oncontextmenu = null;
+            }
+        }).catch(function() { /* API failed, skipping bypass */ });
+    })();
+  </script>
+  <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; connect-src 'self' https:; font-src 'self' data: https:; frame-src 'self'; object-src 'none'; base-uri 'self';" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>SportideX - Modern Spor Sosyal Platformu</title>
+  
+  <script type="module" crossorigin src="/assets/index-ULTIMATE-FIX-V173.js?v=1.30.0"></script>
+  <link rel="modulepreload" crossorigin href="/assets/vendor-react-DaSkb0YU_v5.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-utils-BSdmmJVW_v5.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-CH0cwQ_V_v5.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-B8MRlRLU.css">
+</head>
+
+<body>
+  <div id="root"></div>
+</body>
+</html>
